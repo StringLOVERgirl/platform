@@ -70,7 +70,8 @@ z-index: -1;
         /* -webkit-text-stroke:1px #8c8698ba; */
         background: rgba(0, 0, 0, 0.1);
         padding-inline: 0.25em;
-        border-radius: 35px;      }
+        /* border-radius: 35px;       */
+      }
 
       .hideTitel{
         clip-path: inset(0 100% 0 100%) !important;
@@ -233,14 +234,16 @@ header {
   top: 0;
   font-family: antonio;
   width: 100%;
+  display: flex;
+
 }
 
 header ul {
   display: flex;
   gap: 0.5em;
   font-size: 1.4em;
-  padding-left: 3%;
-  padding-top: 1%;
+  padding-left: 1em;
+  padding-top: 0.5em;
 }
 
 li {
@@ -248,23 +251,38 @@ li {
   /* transform: scale(1); */
   backface-visibility: hidden;
   /* вкупе с вилчендж убирает смещение пикслеьное при ховере */
-  will-change: transform;
-    transition: transform 0.4s;
-    
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
+
+.langText::after{
+  content: attr(data-labe);
+color: rgb(209, 33, 33);
+position: absolute;
+/* transition: transform 0.4s; */
+transform: translateY(100%) translateX(-100%);
+}
+
+li:hover a{
+transform: translateY(-100%);
+}
+
+.langText {
+  position: relative;
+  transition: transform 0.6s  cubic-bezier(0.65, 0, 0.35, 1);
+}
+
 
 li a {
   color: #ffebcd82;
   text-decoration: none;
   transition: color 0.4s;
+
 }
 
 li a:hover{
   color: rgba(245, 245, 220, 0.7);
-}
-
-li:hover {
-  transform: scale(1.25) translateZ(0);
 }
 
 #ru {
@@ -280,7 +298,105 @@ background: #ffebcd82;
 position: absolute;
 transform: translateX(1em);
 }
+
+#blur {
+  background: unset;
+  border: none;
+  color: #ffebcd82;
+  font-family: antonio;
+  font-size: 2em;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  transition: transform 0.6s  cubic-bezier(0.65, 0, 0.35, 1);
+  cursor: pointer;
+}
+
+#blur::after{
+content: 'blur';
+color: rgb(209, 33, 33);
+position: absolute;
+/* transition: transform 0.4s; */
+transform: translateY(100%) translateX(-100%);
+}
+
+.blurButtonCont { 
+  /* overflow: hidden; */
+  position: absolute;
+  bottom: 10%;
+  right: 10%;
+}
+
+.blutInnerCont {
+  overflow: hidden;
+  position: relative;
+}
+
+.blurButtonCont::before {
+content: '';
+height: 120%;
+width: 1px;
+background: #ffebcd82;
+/* переменная цвета первого экаран */
+position: absolute;
+transform: translateX(-0.5em);
+}
+
+.blurButtonCont:hover #blur {
+transform: translateY(-100%);
+}
+
+#blur:hover {
+  transform: scale(1.1);
+}
     
+.isBlur {
+  backdrop-filter: unset;
+}
+
+.blurLayer {
+  transition: backdrop-filter 0.5s;
+}
+
+#netflixLogo {
+  height: 10vh;
+  position: absolute;
+  right: 2em;
+  /* backface-visibility: hidden; */
+  transition: transform 0.4s;
+}
+
+#netflixLogo:hover {
+  transform: scale(1.3);
+}
+
+.asideImgCont {
+  position: absolute;
+  bottom: 5%;
+  left: 3%;
+}
+
+#asideImg {
+  height: 20vh;
+  opacity: 0.8;
+  transform-origin: left bottom;
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+#asideImg:hover {
+transform: scale(2);
+}
+
+.altImgDes {
+  color: #ffebcd82;;
+  font-family: antonio;
+  padding-bottom: 0.2em;
+}
+
+.svgAltImgBorder{
+  position: absolute;
+height: 80%;
+transform: translateY(-5%) translateX(-3%)}
+
     </style>
 </head>
 <body>
@@ -294,18 +410,35 @@ transform: translateX(1em);
               <header>
                 <nav>
                   <ul class="lang">
-                    <li><a id="ru" href="ru">ru</a></li>
-                    <li><a href="ru">eng</a></li>
+                    <li><a data-labe="ru" class="langText" id="ru" href="ru">ru</a></li>
+                    <li><a data-labe="eng" class="langText" id="eng" href="ru">eng</a></li>
                   </ul>
                 </nav>
+                <a href="">
+                  <img id="netflixLogo" src="./netflix.webp" alt="netflix logo">
+                </a>
               </header>
                 <h2 class="title">Platform</h2>
+                <div class="blurButtonCont">
+                  <div class="blutInnerCont">
+                    <button id="blur">blur</button>
+                  </div>
+                </div>
+                <aside class="asideImgCont">
+
+              
+                    
+                <div class="border"></div>
+                  <div class="altImgDes">2019</div>
+                  <img id="asideImg" src="./the_platform2.webp" alt="characters goreng and trimagisy">
+                </aside>
+                <!-- end of inner -->
             </div>
-            <div class="blur-overlay" id="blurOverlay"></div>
+            <div class="blurLayer blur-overlay" id="blurOverlay"></div>
 
             <div class="textCont">
             <div class="text">
-                <div class="blur-overlay2" id="blurOverlay2"></div>
+                <div class="blurLayer blur-overlay2" id="blurOverlay2"></div>
      <h2 class="description">
       <!-- Сюжет -->
       description
@@ -346,6 +479,11 @@ transform: translateX(1em);
     const title = document.querySelector('.title')
     const blur = document.getElementById('blurOverlay');
     const blur2 = document.getElementById('blurOverlay2');
+    const blurButton = document.getElementById('blur')
+    const blurLayers = document.querySelectorAll('.blurLayer')
+
+
+    blurButton.onclick = () => blurLayers.forEach(e=>e.classList.toggle('isBlur'))
 
     const text = "Ты научился уважать закон на 24 уровне"
     const arrtext = text.split(' ')

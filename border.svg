@@ -1,0 +1,6 @@
+<svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20 0H0V20" stroke="#ffebcd82" stroke-width="4"></path> <!-- левый верх -->
+  <path d="M180 0H200V20" stroke="#ffebcd82" stroke-width="4"></path> <!-- правый верх -->
+  <path d="M20 120H0V100" stroke="#ffebcd82" stroke-width="4"></path> <!-- левый низ -->
+  <path d="M180 120H200V100" stroke="#ffebcd82" stroke-width="4"></path> <!-- правый низ -->
+</svg>
