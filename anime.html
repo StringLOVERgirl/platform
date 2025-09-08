@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime</title>
+    <style>
+       
+* {
+    margin:0;
+padding: 0;
+box-sizing: border-box;}
+      p {
+        font-family: raleway;
+        font-size: 2em;
+        color: black;
+      }
+
+      @font-face {
+        font-family: paper;
+        src: url('./RobotoCondensed-VariableFont_wght.ttf');
+      }
+
+      @font-face {
+        font-family: antonio;
+        src: url('./Antonio-VariableFont_wght.ttf');
+      }
+      h2 {
+        font-family: paper;
+        
+  font-weight: 800;
+
+      }
+
+      .outter {
+        perspective: 1px;
+  transform-style: preserve-3d;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: scroll;
+      }
+
+      .inner {
+        display: flex;
+align-items: center;
+justify-content: center;
+transform: translateZ(-1px) scale(2);
+height: 100vh;
+position: relative;
+
+/* background-color: greenyellow; */
+background: url('./pl.webp') center / cover;
+z-index: -1;
+      }
+
+      .inner h2{
+        font-family: antonio;
+        text-transform: uppercase;
+        font-weight: 100;
+        font-size: 7em;
+        letter-spacing: var(--ls);
+        will-change: letter-spacing;
+        transform: translateZ(-0.5px);
+        /* color: blanchedalmond; */
+        color: #ffebcd82;
+        /* color: transpare nt; */
+        position: absolute;
+        /* -webkit-text-stroke:1px #8c8698ba; */
+        background: rgba(0, 0, 0, 0.1);
+        padding-inline: 0.25em;
+        border-radius: 35px;      }
+
+      .hideTitel{
+        clip-path: inset(0 100% 0 100%) !important;
+      }
+
+      .text {
+  /* background-color: white; */
+  width: 80vw;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding-top: 1em;
+  position: relative;
+
+      }
+
+      .d {
+        height: 100vh;
+      }
+
+      .preloader {
+        font-size: 3em;
+        letter-spacing: 0.03em;
+        /* padding-inline: 1em; */
+        font-weight: 500;
+        background: rgba(105, 105, 105, 0.596);
+        -webkit-background-clip: text;
+        background-clip: text;
+        position: relative;
+        line-height: 1;
+        transition: transform var(--trigger);
+          }
+
+          .f{
+            transform: translateX(0px);
+          }
+
+      .preloader::before{
+        content: attr(data-labe);
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        color: transparent;
+        background: rgba(0, 0, 0, 0.85);
+        -webkit-background-clip: text;
+        background-clip: text;
+        will-change: clip-path;
+        clip-path: inset(0 100% 0 0);
+        /* transition: clip-path 0.5s; */
+        animation: insett var(--dur) var(--delay) linear forwards;
+      }
+
+
+      
+      .preloaderCont {
+        width: 85vw;
+        color: transparent;
+        display: flex;
+        flex-wrap: wrap;
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 1s ease-in;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 5;
+        transform: translate(-50%,-50%);
+      }
+
+
+      @keyframes insett {
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+      }
+
+      .preloaderOutter {
+        height: 100vh;
+        width: 100vw;
+    
+        position: fixed;
+        background-color: white;
+        z-index: 5;
+        transition: background 0.5s
+      }
+
+      .hidePreloader{
+        height: 0;
+        position: unset;
+        background: transparent;
+      }
+      .displayPreloader {
+        display: none;
+      }
+
+      .textCont{
+        background: white;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url('./the\ platform\ 2.jpeg') center / cover fixed;
+      } 
+
+      .text p {
+        color: beige;
+        font-weight: 300;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 0.5em;
+        border-radius: 35px;
+                font-size: 1.3em;
+      }
+
+      .blur-overlay {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(8px);
+      /* pointer-events: none; чтобы мышь "проходила сквозь" */
+      mask-image: radial-gradient(circle 100px at 50% 50%, transparent 0%, black 100%);
+      -webkit-mask-image: radial-gradient(circle 100px at 50% 50%, transparent 0%, black 100%);
+      transition: mask-image 0.1s, -webkit-mask-image 0.1s;
+    }
+
+    .blur-overlay2 {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(5px);
+      /* pointer-events: none; чтобы мышь "проходила сквозь" */
+      /* mask-image: radial-gradient(circle 100px at 50% 50%, transparent 0%, black 100%); */
+      /* -webkit-mask-image: radial-gradient(circle 100px at 50% 50%, transparent 0%, black 100%); */
+      transition: mask-image 0.1s, -webkit-mask-image 0.1s;
+    }
+    </style>
+</head>
+<body>
+
+     <div class="preloaderOutter">
+<div class="preloaderCont">
+</div>
+</div>
+        <div class="outter">
+            <div class="inner">
+                <h2 class="title">Platform</h2>
+            </div>
+            <div class="blur-overlay" id="blurOverlay"></div>
+
+            <div class="textCont">
+            <div class="text">
+                <div class="blur-overlay2" id="blurOverlay2"></div>
+
+    <p id="pp"> The film is set in a large, industrial tower named the
+         "Vertical Self-Management Center." Residents of the 
+         tower are imprisoned in the center as punishment 
+         for committing crimes. Every month, prisoners switch
+          between the tower's many floors and are fed by a vertically
+           moving platform with food on it. The platform is initially 
+           filled with lots of food, and gradually descends through 
+           the tower's levels, stopping for a fixed amount of time
+            on each floor. Since the residents of each floor tend 
+            to eat as much food as they can, those on the lower 
+            floors are unable to eat as much food as those at the 
+            top, leading to conflic
+    </p>
+
+</div>
+</div>
+
+</div>
+        
+
+
+</body>
+<script>
+    const title = document.querySelector('.title')
+    const blur = document.getElementById('blurOverlay');
+    const blur2 = document.getElementById('blurOverlay2');
+
+    const text = "Ты научился уважать закон на 24 уровне"
+    const arrtext = text.split(' ')
+    let delay = {value: 0}
+    const preloaderCont = document.querySelector('.preloaderCont')
+    const preload = document.querySelector('.preloaderOutter')
+
+    function vars(h2, delay, dur, upd){
+        h2.style.setProperty('--dur', dur+'s')
+            h2.style.setProperty('--delay', delay.value+'s')
+            delay.value+=upd
+    }
+
+     for (let i = 0; i < arrtext.length; i++){
+        let h2 = document.createElement('h2')
+        let bs = document.createElement('h2')
+        h2.textContent = arrtext[i]
+        bs.textContent = '"\u00A0"'
+        h2.classList.add('preloader')
+        if (arrtext[i].length<5){
+      
+            vars(h2, delay, 0.25, 0.3)
+        } else {
+
+            vars(h2, delay, 0.5, 0.6)
+        }
+        if (i == arrtext.length - 1){
+            h2.style.setProperty('--trigger', delay.value )    
+         h2.onanimationend = ()=>{
+            preload.classList.add('hidePreloader')  
+            preloaderCont.classList.add('hideTitel')
+        }  
+        }
+        h2.setAttribute('data-labe', arrtext[i])
+        preloaderCont.append(h2,bs)
+     }
+    console.log(arrtext)
+
+    const psedoWindow = document.querySelector('.outter')
+    
+    function parallax(){
+        // console.log(psedoWindow.scrollTop)
+        let value = psedoWindow.scrollTop * 0.2
+        // console.log(value)
+        title.style.setProperty('--ls',value+'px')
+        requestAnimationFrame(parallax)
+    }
+    parallax()
+    
+const textcont = document.querySelector('.text')
+console.log(textcont.clientHeight)
+blur2.style.height = textcont.clientHeight+'px'
+    window.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const radius = 100; // можно менять радиус круга здесь
+// console.log(x,y)
+      blur.style.maskImage = `radial-gradient(circle ${radius}px at ${x}px ${y}px, transparent 0%, black 100%)`;
+      blur.style.webkitMaskImage = `radial-gradient(circle ${radius}px at ${x}px ${y}px, transparent 0%, black 100%)`;
+    });
+
+    textcont.addEventListener('mousemove', (e) => {
+        const rect = textcont.getBoundingClientRect(); // координаты блока
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+      const radius = 100; // можно менять радиус круга здесь
+console.log(x,y)
+      blur2.style.maskImage = `radial-gradient(circle ${radius}px at ${x}px ${y}px, transparent 0%, black 100%)`;
+      blur2.style.webkitMaskImage = `radial-gradient(circle ${radius}px at ${x}px ${y}px, transparent 0%, black 100%)`;
+    });
+</script>
+</html>
